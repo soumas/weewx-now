@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weewx_now/injection.dart';
+import 'package:weewx_now/l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/busy/busy_cubit.dart';
 import 'package:weewx_now/presentation/bloc/dashboard_screen/dashboard_screen_bloc.dart';
 import 'package:weewx_now/presentation/bloc/weewx_endpoint/endpoint_cubit.dart';
@@ -13,7 +14,6 @@ import 'package:weewx_now/presentation/screens/dashboard_screen/fragments/weathe
 import 'package:weewx_now/presentation/screens/my_stations_sceen/my_stations_screen.dart';
 import 'package:weewx_now/presentation/screens/settings_screen/settings_screen.dart';
 import 'package:weewx_now/presentation/widgets/weewx_now_scaffold.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});

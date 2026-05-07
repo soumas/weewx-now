@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
 import 'package:weewx_now/injection.dart';
+import 'package:weewx_now/l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/add_station_confirm_screen/add_station_confirm_screen_bloc.dart';
 import 'package:weewx_now/presentation/bloc/add_station_precheck_screen/add_station_precheck_screen_bloc.dart';
 import 'package:weewx_now/presentation/bloc/theme/theme_cubit.dart';
 import 'package:weewx_now/presentation/bloc/weewx_endpoint/endpoint_cubit.dart';
 import 'package:weewx_now/presentation/widgets/weewx_now_scaffold.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../widgets/browser_link.dart';
 
@@ -81,8 +81,7 @@ class _AddStationConfirmScreenState extends State<AddStationConfirmScreen> {
                       Text(widget.precheckResult.settings.station.location),
                       BrowserLink(
                         text: '${widget.precheckResult.settings.station.latitude};${widget.precheckResult.settings.station.longitude}',
-                        url:
-                            'https://www.openstreetmap.org/?mlat=${widget.precheckResult.settings.station.latitude}&mlon=${widget.precheckResult.settings.station.longitude}',
+                        url: 'https://www.openstreetmap.org/?mlat=${widget.precheckResult.settings.station.latitude}&mlon=${widget.precheckResult.settings.station.longitude}',
                       ),
                     ],
                   ),

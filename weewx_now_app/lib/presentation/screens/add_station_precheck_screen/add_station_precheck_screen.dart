@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weewx_now/injection.dart';
+import 'package:weewx_now/l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/add_station_precheck_screen/add_station_precheck_screen_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/busy/busy_cubit.dart';
 import 'package:weewx_now/presentation/screens/add_station_confirm_screen/add_station_confirm_screen.dart';
 import 'package:weewx_now/presentation/screens/add_station_precheck_screen/fragments/add_station_check_failed_dialog.dart';
@@ -74,18 +73,18 @@ class _AddStationPrecheckScreenState extends State<AddStationPrecheckScreen> {
                 description: AppLocalizations.of(context)!.addStationViaQrCodeDesc,
                 actionLabel: AppLocalizations.of(context)!.scanQrCode,
                 onPressed: () async {
-                  await FlutterBarcodeScanner.scanBarcode(
-                    '#ff6666',
-                    AppLocalizations.of(context)!.cancel,
-                    false,
-                    ScanMode.QR,
-                  ).then(
-                    (value) {
-                      if (value.compareTo('-1') != 0) {
-                        context.read<AddStationPrecheckScreenBloc>().add(RunCheck(url: value));
-                      }
-                    },
-                  );
+                  // await FlutterBarcodeScanner.scanBarcode(
+                  //   '#ff6666',
+                  //   AppLocalizations.of(context)!.cancel,
+                  //   false,
+                  //   ScanMode.QR,
+                  // ).then(
+                  //   (value) {
+                  //     if (value.compareTo('-1') != 0) {
+                  //       context.read<AddStationPrecheckScreenBloc>().add(RunCheck(url: value));
+                  //     }
+                  //   },
+                  // );
                 },
               ),
               AddStationMethodButton(

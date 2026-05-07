@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
+import 'package:weewx_now/l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/locale/locale_cubit.dart';
 import 'package:weewx_now/presentation/bloc/theme/theme_cubit.dart';
 import 'package:weewx_now/presentation/widgets/weewx_now_scaffold.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -57,9 +57,7 @@ class SettingsScreen extends StatelessWidget {
                   icon: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(context.read<LocaleCubit>().currentLocale.languageCode == 'de'
-                          ? AppLocalizations.of(context)!.german
-                          : AppLocalizations.of(context)!.english),
+                      Text(context.read<LocaleCubit>().currentLocale.languageCode == 'de' ? AppLocalizations.of(context)!.german : AppLocalizations.of(context)!.english),
                       const Icon(Icons.arrow_drop_down),
                     ],
                   ),

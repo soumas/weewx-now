@@ -4,12 +4,12 @@ import 'package:flutter_platform_widgets/flutter_platform_widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weewx_now/domain/entities/endpoint/endpoint.dart';
 import 'package:weewx_now/injection.dart';
+import 'package:weewx_now/l10n/app_localizations.dart';
 import 'package:weewx_now/presentation/bloc/busy/busy_cubit.dart';
 import 'package:weewx_now/presentation/bloc/my_stations_screen/my_stations_screen_bloc.dart';
 import 'package:weewx_now/presentation/bloc/weewx_endpoint/endpoint_cubit.dart';
 import 'package:weewx_now/presentation/screens/add_station_precheck_screen/add_station_precheck_screen.dart';
 import 'package:weewx_now/presentation/widgets/weewx_now_scaffold.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MyStationsScreen extends StatelessWidget {
   const MyStationsScreen({super.key});
@@ -49,9 +49,7 @@ class MyStationsScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return PlatformListTile(
                       leading: Icon(
-                        (state.endpoints[index].url == selectedEndpoint?.url)
-                            ? PlatformIcons(context).checkBoxCheckedOutlineRounded
-                            : PlatformIcons(context).checkBoxBlankOutlineRounded,
+                        (state.endpoints[index].url == selectedEndpoint?.url) ? PlatformIcons(context).checkBoxCheckedOutlineRounded : PlatformIcons(context).checkBoxBlankOutlineRounded,
                       ),
                       title: Text(state.endpoints[index].name),
                       subtitle: Text(
