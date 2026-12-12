@@ -1,15 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:weewx_now_app/src/screens/main_screen.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+import 'src/features/app/ui/wn_app.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+import 'package:weewx_now_app/src/common/init.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(home: MainScreen());
-  }
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await init();
+  runApp(const WnApp());
 }

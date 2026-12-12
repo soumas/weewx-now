@@ -1,0 +1,1 @@
+const kDefaultLanguageCode = 'en';
