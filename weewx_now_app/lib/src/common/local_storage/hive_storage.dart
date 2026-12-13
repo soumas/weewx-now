@@ -1,5 +1,5 @@
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/hive/hive_registrar.g.dart';
 import 'package:weewx_now_app/src/common/local_storage/local_storage.dart';
 
@@ -33,10 +33,7 @@ class HiveStorage implements LocalStorage {
 
   @override
   Stream<dynamic> watch(List<String> keys) {
-    return _box
-        .watch()
-        .where((event) => keys.contains(event.key))
-        .map((event) => event.value);
+    return _box.watch().where((event) => keys.contains(event.key)).map((event) => event.value);
   }
 
   @override

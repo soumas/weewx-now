@@ -1,8 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/features/app/ui/themes.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app_backing.dart';
 import 'package:weewx_now_app/src/screens/main_screen.dart';
+
+final GlobalKey<NavigatorState> rootKey = GlobalKey<NavigatorState>();
 
 class WnApp extends StatelessWidget {
   const WnApp({super.key});
@@ -17,12 +20,12 @@ class WnApp extends StatelessWidget {
         return ListenableBuilder(
           listenable: Listenable.merge([backing.brightness, backing.locale]),
           builder: (context, child) {
-            if (backing.brightness.value != null &&
-                backing.locale.value != null) {
-              return MaterialApp(
+            if (backing.brightness.value != null && backing.locale.value != null) {
+              return ShadcnApp(
+                navigatorKey: rootKey,
                 title: 'Weewx Now',
-                darkTheme: ThemeData.dark(),
-                theme: ThemeData.light(),
+                darkTheme: themeDark,
+                theme: themeLight,
                 themeMode: backing.brightness.value! == Brightness.light
                     ? ThemeMode.light
                     : ThemeMode.dark,

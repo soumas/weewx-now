@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/constants.dart';
 import 'package:weewx_now_app/src/common/injector.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
@@ -10,6 +10,7 @@ import 'package:weewx_now_app/src/features/appsettings/domain/entities/app_setti
 class WnAppBacking {
   ValueNotifier<Brightness?> brightness = ValueNotifier(null);
   ValueNotifier<Locale?> locale = ValueNotifier(null);
+  ValueNotifier<bool> isBusy = ValueNotifier(false);
 
   Future<void> init() async {
     _apply(await injector.get<AppSettingsRepo>().get());
@@ -33,5 +34,6 @@ class WnAppBacking {
   void dispose() {
     brightness.dispose();
     locale.dispose();
+    isBusy.dispose();
   }
 }
