@@ -50,17 +50,11 @@ class MainScreen extends StatelessWidget {
                       onPressed: isBusy
                           ? null
                           : () async {
-                              final result = await busy.runTask<bool>(() async {
+                              busy.runTask<bool>(() async {
                                 await Future.delayed(Duration(seconds: 3));
-                                return true;
+                                throw Exception('Refresh failed 2');
                               }, taskId: 'refresh_main_screen');
-                              if (result) {
-                                throw Exception('Refresh failed');
-                              }
-                              showToast(
-                                context: context,
-                                builder: (context, overlay) => Text(result.toString()),
-                              );
+                              throw Exception('Refresh failed 1');
                             },
                     );
                   },
