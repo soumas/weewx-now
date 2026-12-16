@@ -36,7 +36,16 @@ class WnApp extends StatelessWidget {
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: backing.locale.value,
-                home: MainScreen(),
+                builder: (context, child) {
+                  return MultiComponentTheme(
+                    themes: backing.brightness.value! == Brightness.light
+                        ? [CardTheme(borderColor: Colors.blue)]
+                        : [CardTheme(borderColor: Colors.orange)],
+                    child: child ?? SizedBox.shrink(),
+                  );
+                },
+                initialRoute: '/',
+                routes: {'/': (ctx) => MainScreen()},
               );
             } else {
               return SizedBox.shrink();

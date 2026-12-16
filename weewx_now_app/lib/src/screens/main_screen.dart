@@ -58,10 +58,7 @@ class MainScreen extends StatelessWidget {
       ],
       child: Column(
         children: [
-          Card(
-            theme: CardTheme(padding: EdgeInsets.all(16), borderColor: Colors.yellow, filled: true),
-            child: Text('xxx'),
-          ),
+          Card(child: Text('xxx')),
           PrimaryButton(
             onPressed: () async {
               final settings = await injector<AppSettingsRepo>().get();
