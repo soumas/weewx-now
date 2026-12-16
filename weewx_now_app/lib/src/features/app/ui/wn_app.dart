@@ -1,6 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:weewx_now_app/src/features/app/ui/themes.dart';
+import 'package:weewx_now_app/src/common/utils/busy.dart';
+import 'package:weewx_now_app/src/common/themes.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app_backing.dart';
 import 'package:weewx_now_app/src/screens/main_screen.dart';
@@ -18,7 +19,7 @@ class WnApp extends StatelessWidget {
       builder: (context, child) {
         final backing = Provider.of<WnAppBacking>(context);
         return ListenableBuilder(
-          listenable: Listenable.merge([backing.brightness, backing.locale]),
+          listenable: Listenable.merge([backing.brightness, backing.locale, busy]),
           builder: (context, child) {
             if (backing.brightness.value != null && backing.locale.value != null) {
               return ShadcnApp(
@@ -29,6 +30,9 @@ class WnApp extends StatelessWidget {
                 themeMode: backing.brightness.value! == Brightness.light
                     ? ThemeMode.light
                     : ThemeMode.dark,
+                background: backing.brightness.value! == Brightness.light
+                    ? themeLight.colorScheme.card
+                    : themeDark.colorScheme.card,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: backing.locale.value,
