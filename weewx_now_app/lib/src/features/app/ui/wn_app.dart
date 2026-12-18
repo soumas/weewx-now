@@ -1,7 +1,8 @@
 import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/common/themes/wn_multi_theme_data_builder.dart';
 import 'package:weewx_now_app/src/common/utils/busy.dart';
-import 'package:weewx_now_app/src/common/themes.dart';
+import 'package:weewx_now_app/src/common/themes/themes.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app_backing.dart';
 import 'package:weewx_now_app/src/screens/main_screen.dart';
@@ -25,27 +26,27 @@ class WnApp extends StatelessWidget {
               return ShadcnApp(
                 navigatorKey: rootKey,
                 title: 'Weewx Now',
-                darkTheme: themeDark,
-                theme: themeLight,
+                theme: themeDataLight.mainTheme,
+                darkTheme: themeDataDark.mainTheme,
                 themeMode: backing.brightness.value! == Brightness.light
                     ? ThemeMode.light
                     : ThemeMode.dark,
                 background: backing.brightness.value! == Brightness.light
-                    ? themeLight.colorScheme.card
-                    : themeDark.colorScheme.card,
+                    ? themeDataLight.cardTheme.fillColor
+                    : themeDataDark.cardTheme.fillColor,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: backing.locale.value,
+                routes: {'/': (ctx) => MainScreen()},
+                initialRoute: '/',
                 builder: (context, child) {
-                  return MultiComponentTheme(
-                    themes: backing.brightness.value! == Brightness.light
-                        ? [CardTheme(borderColor: Colors.blue)]
-                        : [CardTheme(borderColor: Colors.orange)],
+                  return WnMultiThemeDataBuilder(
+                    wnThemeData: backing.brightness.value! == Brightness.light
+                        ? themeDataLight
+                        : themeDataDark,
                     child: child ?? SizedBox.shrink(),
                   );
                 },
-                initialRoute: '/',
-                routes: {'/': (ctx) => MainScreen()},
               );
             } else {
               return SizedBox.shrink();

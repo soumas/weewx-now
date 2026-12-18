@@ -59,6 +59,7 @@ class MainScreen extends StatelessWidget {
       child: Column(
         children: [
           Card(child: Text('xxx')),
+          Divider(),
           PrimaryButton(
             onPressed: () async {
               final settings = await injector<AppSettingsRepo>().get();
