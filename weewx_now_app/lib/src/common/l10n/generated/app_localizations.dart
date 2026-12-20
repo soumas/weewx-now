@@ -100,6 +100,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WeeWX Now EN'**
   String get appTitle;
+
+  /// No description provided for @mainmenuCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get mainmenuCurrent;
+
+  /// No description provided for @mainmenuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical'**
+  String get mainmenuHistory;
+
+  /// No description provided for @mainmenuConnections.
+  ///
+  /// In en, this message translates to:
+  /// **'Station'**
+  String get mainmenuConnections;
 }
 
 class _AppLocalizationsDelegate

@@ -1,20 +1,18 @@
-import 'dart:ui';
-
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app.dart';
 
 class GlobalErrorHandler {
   static void init() {
-    // Catch UI errors (e.g., widget rendering issues)
-    FlutterError.onError = (FlutterErrorDetails details) {
-      handle(details.exception, details.stack);
-    };
+    // // Catch UI errors (e.g., widget rendering issues)
+    // FlutterError.onError = (FlutterErrorDetails details) {
+    //   handle(details.exception, details.stack);
+    // };
 
-    // Catch platform errors (e.g., issues on Android/iOS)
-    PlatformDispatcher.instance.onError = (error, stack) {
-      handle(error, stack);
-      return true; // Mark as handled to prevent default crash
-    };
+    // // Catch platform errors (e.g., issues on Android/iOS)
+    // PlatformDispatcher.instance.onError = (error, stack) {
+    //   handle(error, stack);
+    //   return true; // Mark as handled to prevent default crash
+    // };
   }
 
   static void handle(Object error, [StackTrace? stackTrace]) {

@@ -1,129 +1,60 @@
+import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart' hide Expanded;
-import 'package:weewx_now_app/src/common/injector.dart';
-import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
-import 'package:weewx_now_app/src/common/local_storage/local_storage.dart';
-import 'package:weewx_now_app/src/common/utils/busy.dart';
-import 'package:weewx_now_app/src/common/widgets/wn_scaffold.dart';
-import 'package:weewx_now_app/src/features/appsettings/domain/repos/app_settings_repo.dart';
+import 'package:weewx_now_app/src/common/ui/widgets/connection_state_indicator.dart';
+import 'package:weewx_now_app/src/common/ui/widgets/wn_scaffold.dart';
+import 'package:weewx_now_app/src/features/app/ui/main_menu.dart';
+import 'package:weewx_now_app/src/features/app/ui/main_menu_backing.dart';
+import 'package:weewx_now_app/src/features/app/ui/wn_drawer.dart';
+import 'package:weewx_now_app/src/features/station/ui/stationInfo/station_location.dart';
+import 'package:weewx_now_app/src/features/station/ui/stationInfo/station_name.dart';
+import 'package:weewx_now_app/src/features/station/ui/station_view.dart';
+import 'package:weewx_now_app/src/features/station/ui/station_view_backing.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
+  static const route = '/';
+
   @override
   Widget build(BuildContext context) {
-    return WnScaffold(
-      onRefresh: () async {
-        return busy.runTask(() async {
-          await Future.delayed(Duration(seconds: 6));
-        });
-      },
-      appBar: AppBar(
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [const Text('Garden Station'), ConnectionStateIndicator()],
+    return MultiProvider(
+      providers: [
+        Provider<MainMenuBacking>(
+          create: (_) => MainMenuBacking(),
+          dispose: (context, value) => value.dispose(),
         ),
-        subtitle: Row(
-          children: [
-            Icon(LucideIcons.mapPin).iconXSmall.iconMutedForeground,
-            Gap(4),
-            Text('Freiburg, Germany').xSmall.muted,
-          ],
-        ),
-        trailing: [IconButton.secondary(icon: Icon(LucideIcons.server), onPressed: () async {})],
-      ),
-      footers: [
-        NavigationBar(
-          backgroundColor: Colors.transparent,
-          alignment: NavigationBarAlignment.spaceAround,
-          selectedKey: ValueKey('home'),
-          children: [
-            NavigationItem(
-              key: ValueKey('home'),
-              label: Text('Aktuell'),
-              child: Icon(LucideIcons.sunSnow),
-            ),
-            NavigationItem(
-              key: ValueKey('settings'),
-              label: Text('Verlauf'),
-              child: Icon(LucideIcons.chartSpline),
-            ),
-            NavigationItem(child: SizedBox.shrink()),
-            NavigationItem(
-              key: ValueKey('settings2'),
-              label: Text('Menü'),
-              child: Icon(LucideIcons.menu),
-            ),
-          ],
+        Provider<StationViewBacking>(
+          create: (context) => StationViewBacking()..init(),
+          dispose: (context, value) => value.dispose(),
         ),
       ],
-      child: Column(
-        children: [
-          Card(child: Text('xxx')),
-          Divider(),
-          PrimaryButton(
-            onPressed: () async {
-              final settings = await injector<AppSettingsRepo>().get();
-              await injector<AppSettingsRepo>().save(
-                settings.copyWith(darkMode: !(settings.darkMode ?? false)),
+      builder: (_, _) => Builder(
+        builder: (context) {
+          return ListenableBuilder(
+            listenable: Listenable.merge([
+              context.read<MainMenuBacking>().selectedKey,
+              context.read<StationViewBacking>().currentStation,
+            ]),
+            builder: (context, child) {
+              return WnScaffold(
+                onRefresh: () async {
+                  return context.read<StationViewBacking>().reload();
+                },
+                appBar: AppBar(
+                  title: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [StationName(), ConnectionStateIndicator()],
+                  ),
+                  subtitle: StationLocation(),
+                  trailing: [WnDrawer()],
+                ),
+                footers: [MainMenu()],
+                child: StationView(),
               );
             },
-            child: const Text('change theme'),
-          ),
-          Text(AppLocalizations.of(context)!.appTitle),
-          SecondaryButton(
-            onPressed: () async {
-              final settings = await injector<AppSettingsRepo>().get();
-              await injector<AppSettingsRepo>().save(
-                settings.copyWith(language: settings.language == 'en' ? 'de' : 'en'),
-              );
-            },
-            child: const Text('change language'),
-          ),
-          LinkButton(
-            onPressed: () async {
-              await localStorage.clear();
-            },
-            child: const Text('clear local settings'),
-          ),
-          SizedBox(height: 30),
-          Text('xxx'),
-          SizedBox(height: 300),
-          Text('yyy'),
-        ],
+          );
+        },
       ),
     );
   }
-}
-
-class ConnectionStateIndicator extends StatelessWidget {
-  const ConnectionStateIndicator({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(3.0),
-      child: CustomPaint(
-        size: Size(8, 8),
-        painter: OvalPainter(color: Colors.red),
-      ),
-    );
-  }
-}
-
-class OvalPainter extends CustomPainter {
-  const OvalPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.fill;
-
-    canvas.drawOval(Rect.fromLTWH(0, 0, size.width, size.height), paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant OvalPainter oldDelegate) => false;
 }

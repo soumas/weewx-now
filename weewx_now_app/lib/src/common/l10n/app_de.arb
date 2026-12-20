@@ -1,3 +1,6 @@
 {
-  "appTitle": "WeeWX Now DE"
+  "appTitle": "WeeWX Now DE",
+  "mainmenuCurrent": "Aktuell",
+  "mainmenuHistory": "Verlauf",
+  "mainmenuConnections": "Station"
 }

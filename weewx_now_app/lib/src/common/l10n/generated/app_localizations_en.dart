@@ -11,4 +11,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'WeeWX Now EN';
+
+  @override
+  String get mainmenuCurrent => 'Current';
+
+  @override
+  String get mainmenuHistory => 'Historical';
+
+  @override
+  String get mainmenuConnections => 'Station';
 }

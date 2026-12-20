@@ -1,5 +1,5 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:weewx_now_app/src/common/themes/wn_theme_data.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_theme_data.dart';
 
 class WnMultiThemeDataBuilder extends StatelessWidget {
   final WnThemeData wnThemeData;

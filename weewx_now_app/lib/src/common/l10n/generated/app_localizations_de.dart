@@ -11,4 +11,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appTitle => 'WeeWX Now DE';
+
+  @override
+  String get mainmenuCurrent => 'Aktuell';
+
+  @override
+  String get mainmenuHistory => 'Verlauf';
+
+  @override
+  String get mainmenuConnections => 'Station';
 }
