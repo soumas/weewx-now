@@ -45,7 +45,7 @@ class CurrentWeatherDashboard extends StatelessWidget {
                         ],
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.only(right: 32),
                         child: Icon(LucideIcons.cloudy, size: 56),
                       ),
                     ],
