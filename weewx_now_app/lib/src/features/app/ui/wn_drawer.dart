@@ -8,7 +8,7 @@ class WnDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return OverlayAnchor(
       anchor: #outerDrawerButton,
-      child: IconButton.ghost(
+      child: IconButton.outline(
         icon: Icon(LucideIcons.menu),
         onPressed: () {
           open(context);

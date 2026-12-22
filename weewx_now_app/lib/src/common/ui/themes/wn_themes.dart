@@ -1,0 +1,33 @@
+import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:shadcn_flutter/shadcn_flutter_extension.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_colors.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_paddings.dart';
+
+final themeDataLight = WnThemeData(
+  mainTheme: ThemeData(colorScheme: colorsLight.baseScheme),
+  cardTheme: CardTheme(borderColor: colorsLight.baseScheme.border, padding: WnPaddings.card),
+  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsLight.scaffoldBackground),
+);
+
+final themeDataDark = WnThemeData(
+  mainTheme: ThemeData(colorScheme: colorsDark.baseScheme),
+  cardTheme: CardTheme(borderColor: colorsDark.baseScheme.border, padding: WnPaddings.card),
+  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsDark.scaffoldBackground),
+);
+
+class WnTheme {
+  static WnThemeData of(BuildContext context) {
+    return context.theme.brightness == Brightness.light ? themeDataLight : themeDataDark;
+  }
+}
+
+class WnThemeData {
+  const WnThemeData({
+    required this.mainTheme,
+    required this.cardTheme,
+    required this.scaffoldTheme,
+  });
+  final ThemeData mainTheme;
+  final CardTheme cardTheme;
+  final ScaffoldTheme scaffoldTheme;
+}

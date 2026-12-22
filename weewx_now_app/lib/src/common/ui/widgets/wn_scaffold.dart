@@ -1,4 +1,5 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_spacings.dart';
 import 'package:weewx_now_app/src/common/utils/busy.dart';
 
 class WnScaffold extends StatelessWidget {
@@ -9,7 +10,7 @@ class WnScaffold extends StatelessWidget {
     this.footers,
     this.onRefresh,
     this.onRefreshKey,
-    this.contentPadding = const EdgeInsets.only(left: 24, right: 24, top: 16, bottom: 16),
+    this.contentPadding = const EdgeInsets.all(WnSpacings.l),
   });
 
   final Widget child;
@@ -22,21 +23,11 @@ class WnScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      top: false,
-      right: false,
-      left: false,
-      bottom: true,
       child: Scaffold(
         loadingProgressIndeterminate: busy.value.anyGlobalOrLongRunningTask,
         headers: [appBar, Divider()],
         footers: [
-          if (footers != null) ...[
-            Divider(),
-            Container(
-              color: ColorScheme.of(context).card,
-              child: Column(children: footers!),
-            ),
-          ],
+          if (footers != null) ...[Divider(), Column(children: footers!)],
         ],
         child: onRefresh == null
             ? SingleChildScrollView(

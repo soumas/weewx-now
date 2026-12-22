@@ -3,6 +3,7 @@ import 'package:weewx_now_app/src/features/app/ui/wn_app.dart';
 
 class GlobalErrorHandler {
   static void init() {
+    // TODO: global error handling
     // // Catch UI errors (e.g., widget rendering issues)
     // FlutterError.onError = (FlutterErrorDetails details) {
     //   handle(details.exception, details.stack);

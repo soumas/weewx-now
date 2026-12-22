@@ -1,5 +1,5 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:weewx_now_app/src/common/ui/themes/wn_theme_data.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_themes.dart';
 
 class WnMultiThemeDataBuilder extends StatelessWidget {
   final WnThemeData wnThemeData;
@@ -12,7 +12,7 @@ class WnMultiThemeDataBuilder extends StatelessWidget {
     return ComponentTheme(
       // cardTheme
       data: wnThemeData.cardTheme,
-      child: child,
+      child: ComponentTheme(data: wnThemeData.scaffoldTheme, child: child),
     );
   }
 }

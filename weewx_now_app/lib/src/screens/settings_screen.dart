@@ -21,6 +21,7 @@ class SettingsScreen extends StatelessWidget {
           ),
         ],
         title: Text('xxx einstellungen'),
+        backgroundColor: Colors.transparent,
       ),
       child: Column(
         children: [

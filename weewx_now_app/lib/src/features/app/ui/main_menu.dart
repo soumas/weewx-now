@@ -13,7 +13,7 @@ class MainMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Theme.of(context).colorScheme.card,
       alignment: NavigationBarAlignment.spaceAround,
       onSelected: (key) {
         context.read<MainMenuBacking>().onChange(key!);
@@ -23,16 +23,19 @@ class MainMenu extends StatelessWidget {
         NavigationItem(
           key: currentWeather,
           label: Text(msg.mainmenuCurrent),
+          style: ButtonStyle.text(density: ButtonDensity.icon),
           child: Icon(LucideIcons.sunSnow),
         ),
         NavigationItem(
           key: weatherHistory,
           label: Text(msg.mainmenuHistory),
+          style: ButtonStyle.text(density: ButtonDensity.icon),
           child: Icon(LucideIcons.chartSpline),
         ),
         NavigationItem(
           key: stationInfo,
           label: Text(msg.mainmenuConnections),
+          style: ButtonStyle.text(density: ButtonDensity.icon),
           child: Icon(LucideIcons.server),
         ),
       ],

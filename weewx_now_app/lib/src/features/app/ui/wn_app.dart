@@ -3,7 +3,7 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/routes.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_multi_theme_data_builder.dart';
 import 'package:weewx_now_app/src/common/utils/busy.dart';
-import 'package:weewx_now_app/src/common/ui/themes/themes.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_themes.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app_backing.dart';
 import 'package:weewx_now_app/src/screens/main_screen.dart';
