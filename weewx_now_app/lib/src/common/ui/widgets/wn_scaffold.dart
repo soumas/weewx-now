@@ -10,7 +10,10 @@ class WnScaffold extends StatelessWidget {
     this.footers,
     this.onRefresh,
     this.onRefreshKey,
-    this.contentPadding = const EdgeInsets.all(WnSpacings.l),
+    this.contentPadding = const EdgeInsets.symmetric(
+      horizontal: WnSpacings.l,
+      vertical: WnSpacings.xl,
+    ),
   });
 
   final Widget child;
