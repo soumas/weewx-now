@@ -2,16 +2,17 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:shadcn_flutter/shadcn_flutter_extension.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_colors.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_paddings.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_radii.dart';
 
 final themeDataLight = WnThemeData(
   mainTheme: ThemeData(colorScheme: colorsLight.baseScheme),
-  cardTheme: CardTheme(borderColor: colorsLight.baseScheme.border, padding: WnPaddings.card),
+  cardTheme: CardTheme(borderColor: colorsLight.baseScheme.border, padding: WnPaddings.card, borderRadius: BorderRadius.circular(WnRadii.card)),
   scaffoldTheme: ScaffoldTheme(backgroundColor: colorsLight.scaffoldBackground),
 );
 
 final themeDataDark = WnThemeData(
   mainTheme: ThemeData(colorScheme: colorsDark.baseScheme),
-  cardTheme: CardTheme(borderColor: colorsDark.baseScheme.border, padding: WnPaddings.card),
+  cardTheme: CardTheme(borderColor: colorsDark.baseScheme.border, padding: WnPaddings.card, borderRadius: BorderRadius.circular(WnRadii.card)),
   scaffoldTheme: ScaffoldTheme(backgroundColor: colorsDark.scaffoldBackground),
 );
 
@@ -22,11 +23,7 @@ class WnTheme {
 }
 
 class WnThemeData {
-  const WnThemeData({
-    required this.mainTheme,
-    required this.cardTheme,
-    required this.scaffoldTheme,
-  });
+  const WnThemeData({required this.mainTheme, required this.cardTheme, required this.scaffoldTheme});
   final ThemeData mainTheme;
   final CardTheme cardTheme;
   final ScaffoldTheme scaffoldTheme;

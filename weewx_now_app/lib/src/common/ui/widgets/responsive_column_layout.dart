@@ -10,7 +10,7 @@ class ResponsiveColumnLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final numColumns = constraints.maxWidth > 800 ? 2 : 1;
+        final numColumns = constraints.maxWidth > 600 ? 2 : 1;
         final columnWidth = constraints.maxWidth / numColumns;
         final rowsPerColumn = (children.length / numColumns).ceil();
         return SizedBox(
