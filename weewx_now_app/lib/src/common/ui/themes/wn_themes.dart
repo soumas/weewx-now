@@ -7,13 +7,13 @@ import 'package:weewx_now_app/src/common/ui/themes/wn_radii.dart';
 final themeDataLight = WnThemeData(
   mainTheme: ThemeData(colorScheme: colorsLight.baseScheme),
   cardTheme: CardTheme(borderColor: colorsLight.baseScheme.border, padding: WnPaddings.card, borderRadius: BorderRadius.circular(WnRadii.card)),
-  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsLight.scaffoldBackground),
+  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsLight.scaffoldBackground, footerBackgroundColor: Colors.transparent),
 );
 
 final themeDataDark = WnThemeData(
   mainTheme: ThemeData(colorScheme: colorsDark.baseScheme),
   cardTheme: CardTheme(borderColor: colorsDark.baseScheme.border, padding: WnPaddings.card, borderRadius: BorderRadius.circular(WnRadii.card)),
-  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsDark.scaffoldBackground),
+  scaffoldTheme: ScaffoldTheme(backgroundColor: colorsDark.scaffoldBackground, footerBackgroundColor: Colors.transparent),
 );
 
 class WnTheme {

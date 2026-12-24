@@ -19,6 +19,11 @@ class CurrentWeatherDashboard extends StatelessWidget {
         return ResponsiveColumnLayout(
           children: [
             WeatherDataTimeInfo(outdated: false),
+            CurrentWeatherCard(colorShades: Colors.blue),
+            WeatherDataTimeInfo(outdated: true),
+            CurrentWeatherCard(colorShades: Colors.blue),
+            WeatherDataTimeInfo(outdated: false),
+            CurrentWeatherCard(colorShades: Colors.blue),
             WeatherDataTimeInfo(outdated: true),
             CurrentWeatherCard(colorShades: Colors.blue),
 

@@ -13,7 +13,7 @@ class MainMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NavigationBar(
-      backgroundColor: Theme.of(context).colorScheme.card,
+      backgroundColor: Colors.transparent,
       alignment: NavigationBarAlignment.spaceAround,
       onSelected: (key) {
         context.read<MainMenuBacking>().onChange(key!);
