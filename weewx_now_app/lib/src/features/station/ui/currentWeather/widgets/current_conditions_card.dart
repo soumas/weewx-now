@@ -3,7 +3,7 @@ import 'package:weewx_now_app/src/common/ui/themes/wn_colors.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_paddings.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_themes.dart';
 
-class CurrentWeatherCard extends StatelessWidget {
+class CurrentConditionsCard extends StatelessWidget {
   const new({super.key, required this.colorShades});
 
   final ColorShades colorShades;

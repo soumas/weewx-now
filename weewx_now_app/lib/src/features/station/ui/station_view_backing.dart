@@ -14,7 +14,7 @@ class StationViewBacking {
 
   Future<void> reload() {
     currentStation.value = Station(name: 'Garden Station', location: 'Freiburg, Germany');
-    return Future.value();
+    return Future.delayed(Duration(seconds: 2));
   }
 
   void _currentStationChanged() {

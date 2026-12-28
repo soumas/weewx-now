@@ -3,7 +3,8 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/injector.dart';
 import 'package:weewx_now_app/src/common/ui/widgets/responsive_column_layout.dart';
 import 'package:weewx_now_app/src/features/appsettings/domain/repos/app_settings_repo.dart';
-import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/current_weather_card.dart';
+import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/current_conditions_card.dart';
+import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/value_card_container.dart';
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/weather_data_time_info.dart';
 import 'package:weewx_now_app/src/features/station/ui/station_view_backing.dart';
 
@@ -19,14 +20,9 @@ class CurrentWeatherDashboard extends StatelessWidget {
         return ResponsiveColumnLayout(
           children: [
             WeatherDataTimeInfo(outdated: false),
-            CurrentWeatherCard(colorShades: Colors.blue),
             WeatherDataTimeInfo(outdated: true),
-            CurrentWeatherCard(colorShades: Colors.blue),
-            WeatherDataTimeInfo(outdated: false),
-            CurrentWeatherCard(colorShades: Colors.blue),
-            WeatherDataTimeInfo(outdated: true),
-            CurrentWeatherCard(colorShades: Colors.blue),
-
+            CurrentConditionsCard(colorShades: Colors.blue),
+            ValueCardContainer(),
             PrimaryButton(
               onPressed: () async {
                 final settings = await injector<AppSettingsRepo>().get();

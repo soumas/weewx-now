@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_colors.dart';
-import 'package:weewx_now_app/src/common/ui/themes/wn_spacings.dart';
+import 'package:weewx_now_app/src/common/ui/themes/wn_paddings.dart';
 import 'package:weewx_now_app/src/common/utils/busy.dart';
 
 class WnScaffold extends StatelessWidget {
@@ -13,7 +13,7 @@ class WnScaffold extends StatelessWidget {
     this.footers,
     this.onRefresh,
     this.onRefreshKey,
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: WnSpacings.l, vertical: WnSpacings.xl),
+    this.contentPadding = WnPaddings.scaffoldContent,
   });
 
   final Widget child;
