@@ -60,7 +60,7 @@ class CurrentConditionsCard extends StatelessWidget {
                   Expanded(child: SizedBox.shrink()),
                   Text('Partly cloudy', style: TextStyle(color: colorsDark.baseScheme.foreground)).small.bold,
                   Gap(4),
-                  Text('Feels like 18° • High 21° / Low 11°', style: TextStyle(color: colorsDark.baseScheme.foreground)).xSmall,
+                  Text('Feels like 18°', style: TextStyle(color: colorsDark.baseScheme.foreground)).xSmall,
                 ],
               ),
             ],
