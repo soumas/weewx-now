@@ -17,11 +17,9 @@ class WeatherDataTimeInfo extends StatelessWidget {
                 .copyWith(filled: () => true, fillColor: () => WnColors.of(context).backgroundWarning, borderColor: () => WnColors.of(context).borderWarning)
           : null,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if (outdated) ...[
-            IconBox(icon: Icon(LucideIcons.triangleAlert), severity: IconBoxSeverity.warning),
-            Gap(WnSpacings.l),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -34,13 +32,15 @@ class WeatherDataTimeInfo extends StatelessWidget {
                 ),
               ],
             ),
+            Gap(WnSpacings.l),
+            IconBox(icon: Icon(LucideIcons.triangleAlert), severity: IconBoxSeverity.warning),
           ],
           if (!outdated) ...[
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('WEATHER DATA').xSmall.muted,
-                Gap(4),
+                Text('Weather Data').xSmall.muted,
+                Gap(WnSpacings.s),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.end,
