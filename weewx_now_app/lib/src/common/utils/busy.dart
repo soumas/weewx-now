@@ -21,9 +21,7 @@ class BusyNotifier extends ValueNotifier<BusyTaskState> {
   }
 
   void _handleValueChange() {
-    if (value.anyRunningTask &&
-        !value.anyGlobalOrLongRunningTask &&
-        _longRunningTaskTimer == null) {
+    if (value.anyRunningTask && !value.anyGlobalOrLongRunningTask && _longRunningTaskTimer == null) {
       _longRunningTaskTimer = Timer.periodic(Duration(milliseconds: 100), (_) {
         if (value.anyRunningTask && value.anyGlobalOrLongRunningTask) {
           _handleValueChange();
@@ -45,9 +43,7 @@ class BusyTaskState {
 
   bool get anyRunningTask => runningTasks.isNotEmpty;
 
-  bool get anyGlobalOrLongRunningTask => runningTasks.any(
-    (t) => t.taskId == null || DateTime.now().difference(t.startTime) > Duration(seconds: 5),
-  );
+  bool get anyGlobalOrLongRunningTask => runningTasks.any((t) => t.taskId == null || DateTime.now().difference(t.startTime) > Duration(seconds: 2));
 }
 
 class BusyTaskInfo {

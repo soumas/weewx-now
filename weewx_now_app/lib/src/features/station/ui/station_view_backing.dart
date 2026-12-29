@@ -1,9 +1,12 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/common/utils/busy.dart';
 import 'package:weewx_now_app/src/features/station/domain/entities/station.dart';
 
 class StationViewBacking {
+  final String reloadTaskId = 'reloadStationView';
+  final GlobalKey<RefreshTriggerState> onRefreshKey = GlobalKey<RefreshTriggerState>();
+
   final ValueNotifier<Station?> currentStation = ValueNotifier(null);
-  final ValueNotifier<int> demoState1 = ValueNotifier(0);
   final ValueNotifier<int> demoState2 = ValueNotifier(0);
   final ValueNotifier<int> demoState3 = ValueNotifier(0);
 
@@ -13,12 +16,13 @@ class StationViewBacking {
   }
 
   Future<void> reload() {
-    currentStation.value = Station(name: 'Garden Station', location: 'Freiburg, Germany');
-    return Future.delayed(Duration(seconds: 2));
+    return busy.runTask(() async {
+      currentStation.value = Station(name: 'Garden Station', location: 'Freiburg, Germany');
+      await Future.delayed(Duration(seconds: 4));
+    }, taskId: reloadTaskId);
   }
 
   void _currentStationChanged() {
-    demoState1.value = 0;
     demoState2.value = 0;
     demoState3.value = 0;
   }
@@ -26,7 +30,6 @@ class StationViewBacking {
   void dispose() {
     currentStation.removeListener(_currentStationChanged);
     currentStation.dispose();
-    demoState1.dispose();
     demoState2.dispose();
     demoState3.dispose();
   }

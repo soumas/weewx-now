@@ -14,22 +14,18 @@ class StationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final selectedMainMenuKey = context.read<MainMenuBacking>().selectedKey.value;
     final selectedStation = context.read<StationViewBacking>().currentStation.value;
-    return Stack(
-      children: [
-        Offstage(offstage: selectedStation != null, child: NoStationInfo()),
-        Offstage(
-          offstage: selectedStation == null || selectedMainMenuKey != MainMenu.currentWeather,
-          child: CurrentWeatherDashboard(),
-        ),
-        Offstage(
-          offstage: selectedStation == null || selectedMainMenuKey != MainMenu.weatherHistory,
-          child: WeatherHistoryDashboard(),
-        ),
-        Offstage(
-          offstage: selectedStation == null || selectedMainMenuKey != MainMenu.stationInfo,
-          child: StationInfoDashboard(),
-        ),
-      ],
+    // Todo: index-handling schianr
+    return IndexedStack(
+      index: selectedStation == null
+          ? 0
+          : selectedMainMenuKey == MainMenu.currentWeather
+          ? 1
+          : selectedMainMenuKey == MainMenu.weatherHistory
+          ? 2
+          : selectedMainMenuKey == MainMenu.stationInfo
+          ? 3
+          : 0,
+      children: [NoStationInfo(), CurrentWeatherDashboard(), WeatherHistoryDashboard(), StationInfoDashboard()],
     );
   }
 }

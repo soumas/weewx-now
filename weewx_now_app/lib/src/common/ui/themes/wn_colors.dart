@@ -29,6 +29,8 @@ final colorsDark = WnColorData(
 );
 
 class WnColors {
+  static WnColorData get light => colorsLight;
+  static WnColorData get dark => colorsDark;
   static WnColorData of(BuildContext context) {
     return context.theme.brightness == Brightness.light ? colorsLight : colorsDark;
   }

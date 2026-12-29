@@ -10,7 +10,7 @@ class ConnectionStateIndicator extends StatelessWidget {
       padding: const EdgeInsets.all(3.0),
       child: CustomPaint(
         size: Size(8, 8),
-        painter: OvalPainter(color: Colors.red),
+        painter: OvalPainter(color: Colors.green),
       ),
     );
   }

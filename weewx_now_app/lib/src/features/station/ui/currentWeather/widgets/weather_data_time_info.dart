@@ -23,7 +23,7 @@ class WeatherDataTimeInfo extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('DATA MAY BE OUTDATED', style: Theme.of(context).typography.xSmall.copyWith(color: WnColors.of(context).textWarning)).xSmall,
+                Text('Weather Data may be outdated', style: Theme.of(context).typography.xSmall.copyWith(color: WnColors.of(context).textWarning)).xSmall,
                 Gap(4),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.start,
