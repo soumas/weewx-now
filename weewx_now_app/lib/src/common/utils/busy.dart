@@ -43,7 +43,7 @@ class BusyTaskState {
 
   bool get anyRunningTask => runningTasks.isNotEmpty;
 
-  bool get anyGlobalOrLongRunningTask => runningTasks.any((t) => t.taskId == null || DateTime.now().difference(t.startTime) > Duration(seconds: 2));
+  bool get anyGlobalOrLongRunningTask => runningTasks.any((t) => t.taskId == null || DateTime.now().difference(t.startTime) > Duration(milliseconds: 500));
 }
 
 class BusyTaskInfo {
