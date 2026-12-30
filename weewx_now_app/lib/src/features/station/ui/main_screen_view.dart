@@ -39,7 +39,12 @@ class _MainScreenViewState extends State<MainScreenView> {
           onRefresh: () => context.read<StationViewBacking>().reload(),
           onRefreshKey: context.read<StationViewBacking>().onRefreshKey,
           appBar: AppBar(
-            title: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [StationName(), ConnectionStateIndicator()]),
+            title: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (context.read<StationViewBacking>().currentStation.value != null) ...[StationName(), ConnectionStateIndicator()],
+              ],
+            ),
             subtitle: StationLocation(),
             trailing: [
               BusyBuilder(

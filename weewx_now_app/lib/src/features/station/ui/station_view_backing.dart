@@ -17,8 +17,8 @@ class StationViewBacking {
 
   Future<void> reload() {
     return busy.runTask(() async {
-      await Future.delayed(Duration(seconds: 5));
-      currentStation.value = Station(name: 'Garden Station', location: 'Freiburg, Germany');
+      await Future.delayed(Duration(seconds: 2));
+      currentStation.value = Station(name: 'Garden Station', location: 'Freiburg, Germany ${DateTime.now().millisecondsSinceEpoch.toString().substring(10)}');
     }, taskId: reloadTaskId);
   }
 
