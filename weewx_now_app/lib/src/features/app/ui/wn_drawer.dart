@@ -1,5 +1,7 @@
 import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/common/injector.dart';
+import 'package:weewx_now_app/src/features/appsettings/domain/repos/app_settings_repo.dart';
 import 'package:weewx_now_app/src/features/station/ui/station_view_backing.dart';
 import 'package:weewx_now_app/src/screens/settings_screen.dart';
 
@@ -32,6 +34,14 @@ class WnDrawer extends StatelessWidget {
             children: [
               SecondaryButton(onPressed: () => Navigator.of(context).pushNamed(SettingsScreen.route), child: const Text('Settings')),
               Text(context.read<StationViewBacking>().currentStation.value?.name ?? 'not selected'),
+
+              PrimaryButton(
+                onPressed: () async {
+                  final settings = await injector<AppSettingsRepo>().get();
+                  await injector<AppSettingsRepo>().save(settings.copyWith(darkMode: !(settings.darkMode ?? false)));
+                },
+                child: const Text('change theme'),
+              ),
             ],
           ),
         );

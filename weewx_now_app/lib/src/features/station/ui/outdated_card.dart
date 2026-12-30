@@ -4,7 +4,7 @@ import 'package:weewx_now_app/src/common/ui/themes/wn_spacings.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_themes.dart';
 import 'package:weewx_now_app/src/common/ui/widgets/icon_box.dart';
 
-class WeatherDataOutdatedInfoCard extends StatelessWidget {
+class OutdatedCard extends StatelessWidget {
   const new({super.key});
 
   @override

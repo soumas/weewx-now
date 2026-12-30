@@ -1,15 +1,19 @@
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_spacings.dart';
 
-class CurrentWeatherDashboardTitle extends StatelessWidget {
-  const new({super.key});
+class DashboardTitle extends StatelessWidget {
+  const new({super.key, required this.title, required this.recordDate, required this.fetchDate});
+
+  final String title;
+  final DateTime recordDate;
+  final DateTime fetchDate;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Current weather').xSmall.muted,
+        Text(title).xSmall.muted,
         Gap(WnSpacings.s),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
