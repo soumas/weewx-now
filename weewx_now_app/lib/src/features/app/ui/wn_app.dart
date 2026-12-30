@@ -2,7 +2,6 @@ import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/routes.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_multi_theme_data_builder.dart';
-import 'package:weewx_now_app/src/common/utils/busy.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_themes.dart';
 import 'package:weewx_now_app/src/common/l10n/generated/app_localizations.dart';
 import 'package:weewx_now_app/src/features/app/ui/wn_app_backing.dart';
@@ -21,7 +20,7 @@ class WnApp extends StatelessWidget {
       builder: (context, child) {
         final backing = Provider.of<WnAppBacking>(context);
         return ListenableBuilder(
-          listenable: Listenable.merge([backing.brightness, backing.locale, busy]),
+          listenable: Listenable.merge([backing.brightness, backing.locale]),
           builder: (context, child) {
             if (backing.brightness.value != null && backing.locale.value != null) {
               return ShadcnApp(
@@ -29,12 +28,8 @@ class WnApp extends StatelessWidget {
                 title: 'Weewx Now',
                 theme: themeDataLight.mainTheme,
                 darkTheme: themeDataDark.mainTheme,
-                themeMode: backing.brightness.value! == Brightness.light
-                    ? ThemeMode.light
-                    : ThemeMode.dark,
-                background: backing.brightness.value! == Brightness.light
-                    ? themeDataLight.cardTheme.fillColor
-                    : themeDataDark.cardTheme.fillColor,
+                themeMode: backing.brightness.value! == Brightness.light ? ThemeMode.light : ThemeMode.dark,
+                background: backing.brightness.value! == Brightness.light ? themeDataLight.cardTheme.fillColor : themeDataDark.cardTheme.fillColor,
                 localizationsDelegates: AppLocalizations.localizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 locale: backing.locale.value,
@@ -42,9 +37,7 @@ class WnApp extends StatelessWidget {
                 initialRoute: MainScreen.route,
                 builder: (context, child) {
                   return WnMultiThemeDataBuilder(
-                    wnThemeData: backing.brightness.value! == Brightness.light
-                        ? themeDataLight
-                        : themeDataDark,
+                    wnThemeData: backing.brightness.value! == Brightness.light ? themeDataLight : themeDataDark,
                     child: child ?? SizedBox.shrink(),
                   );
                 },

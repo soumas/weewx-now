@@ -10,7 +10,6 @@ import 'package:weewx_now_app/src/features/appsettings/domain/entities/app_setti
 class WnAppBacking {
   ValueNotifier<Brightness?> brightness = ValueNotifier(null);
   ValueNotifier<Locale?> locale = ValueNotifier(null);
-  ValueNotifier<bool> isBusy = ValueNotifier(false);
 
   Future<void> init() async {
     _apply(await injector.get<AppSettingsRepo>().get());
@@ -19,21 +18,15 @@ class WnAppBacking {
 
   void _apply(AppSettings settings) {
     // apply brightness
-    brightness.value = settings.darkMode == null
-        ? PlatformDispatcher.instance.platformBrightness
-        : (settings.darkMode! ? Brightness.dark : Brightness.light);
+    brightness.value = settings.darkMode == null ? PlatformDispatcher.instance.platformBrightness : (settings.darkMode! ? Brightness.dark : Brightness.light);
 
     // apply language
     final lc = settings.language ?? PlatformDispatcher.instance.locale.languageCode;
-    locale.value = AppLocalizations.supportedLocales.firstWhere(
-      (locale) => locale.languageCode == lc,
-      orElse: () => Locale(kDefaultLanguageCode),
-    );
+    locale.value = AppLocalizations.supportedLocales.firstWhere((locale) => locale.languageCode == lc, orElse: () => Locale(kDefaultLanguageCode));
   }
 
   void dispose() {
     brightness.dispose();
     locale.dispose();
-    isBusy.dispose();
   }
 }

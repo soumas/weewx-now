@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_colors.dart';
 import 'package:weewx_now_app/src/common/ui/themes/wn_paddings.dart';
+import 'package:weewx_now_app/src/common/ui/widgets/icon_box.dart';
 import 'package:weewx_now_app/src/common/utils/busy.dart';
 
 class WnScaffold extends StatelessWidget {
@@ -28,8 +29,8 @@ class WnScaffold extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Scaffold(
-        loadingProgressIndeterminate: busy.value.anyGlobalOrLongRunningTask,
-        headers: [appBar, Divider()],
+        // loadingProgressIndeterminate: true,
+        headers: [appBar],
         child: Stack(
           children: [
             onRefresh == null
@@ -39,17 +40,17 @@ class WnScaffold extends StatelessWidget {
                 : RefreshTrigger(
                     key: onRefreshKey,
                     onRefresh: onRefresh,
-                    child: SizedBox(
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          return SingleChildScrollView(
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(minHeight: constraints.maxHeight + 1),
-                              child: Padding(padding: contentPadding, child: child),
-                            ),
-                          );
-                        },
-                      ),
+                    indicatorBuilder: (context, stage) => SizedBox(),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return SingleChildScrollView(
+                          physics: AlwaysScrollableScrollPhysics(),
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(minHeight: constraints.maxHeight + 1),
+                            child: Padding(padding: contentPadding, child: child),
+                          ),
+                        );
+                      },
                     ),
                   ),
             if (footers != null)
@@ -75,6 +76,21 @@ class WnScaffold extends StatelessWidget {
                   ),
                 ),
               ),
+            ValueListenableBuilder(
+              valueListenable: busy,
+              builder: (context, busyState, child) {
+                return Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: LinearProgressIndicator(
+                    backgroundColor: Theme.of(context).colorScheme.border,
+                    minHeight: busyState.anyGlobalOrLongRunningTask ? 3 : 1,
+                    value: busyState.anyGlobalOrLongRunningTask ? null : 0,
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),
