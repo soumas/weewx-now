@@ -14,6 +14,7 @@ class WnScaffold extends StatelessWidget {
     this.onRefresh,
     this.onRefreshKey,
     this.contentPadding = WnPaddings.scaffoldContent,
+    this.scrollable = true,
   });
 
   final Widget child;
@@ -22,6 +23,7 @@ class WnScaffold extends StatelessWidget {
   final Future<void> Function()? onRefresh;
   final GlobalKey<RefreshTriggerState>? onRefreshKey;
   final EdgeInsets contentPadding;
+  final bool scrollable;
 
   @override
   Widget build(BuildContext context) {
@@ -32,24 +34,28 @@ class WnScaffold extends StatelessWidget {
         child: Stack(
           children: [
             onRefresh == null
-                ? SingleChildScrollView(
-                    child: Padding(padding: contentPadding, child: child),
-                  )
+                ? scrollable
+                      ? SingleChildScrollView(
+                          child: Padding(padding: contentPadding, child: child),
+                        )
+                      : child
                 : RefreshTrigger(
                     key: onRefreshKey,
                     onRefresh: onRefresh,
                     indicatorBuilder: (context, stage) => stage.stage != TriggerStage.pulling ? SizedBox.shrink() : DefaultRefreshIndicator(stage: stage),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        return SingleChildScrollView(
-                          physics: AlwaysScrollableScrollPhysics(),
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(minHeight: constraints.maxHeight + 1),
-                            child: Padding(padding: contentPadding, child: child),
-                          ),
-                        );
-                      },
-                    ),
+                    child: scrollable
+                        ? LayoutBuilder(
+                            builder: (context, constraints) {
+                              return SingleChildScrollView(
+                                physics: AlwaysScrollableScrollPhysics(),
+                                child: ConstrainedBox(
+                                  constraints: BoxConstraints(minHeight: constraints.maxHeight, minWidth: constraints.maxWidth),
+                                  child: Padding(padding: contentPadding, child: child),
+                                ),
+                              );
+                            },
+                          )
+                        : child,
                   ),
             if (footers != null)
               Positioned(

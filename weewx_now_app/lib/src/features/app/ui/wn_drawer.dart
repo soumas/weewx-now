@@ -1,4 +1,6 @@
+import 'package:provider/provider.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:weewx_now_app/src/features/station/ui/station_view_backing.dart';
 import 'package:weewx_now_app/src/screens/settings_screen.dart';
 
 class WnDrawer extends StatelessWidget {
@@ -20,10 +22,7 @@ class WnDrawer extends StatelessWidget {
   void open(BuildContext context) {
     showOverlay(
       context,
-      DrawerConfiguration(
-        anchor: LinkedAnchor(#outerDrawerButton),
-        position: OverlayPosition.bottom,
-      ),
+      DrawerConfiguration(anchor: LinkedAnchor(#outerDrawerButton), position: OverlayPosition.bottom),
       builder: (context) {
         return OverlayAnchor(
           anchor: #outerDrawerButton,
@@ -31,10 +30,8 @@ class WnDrawer extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SecondaryButton(
-                onPressed: () => Navigator.of(context).pushNamed(SettingsScreen.route),
-                child: const Text('Settings'),
-              ),
+              SecondaryButton(onPressed: () => Navigator.of(context).pushNamed(SettingsScreen.route), child: const Text('Settings')),
+              Text(context.read<StationViewBacking>().currentStation.value?.name ?? 'not selected'),
             ],
           ),
         );

@@ -4,19 +4,28 @@ import 'package:weewx_now_app/src/features/station/ui/currentWeather/current_wea
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/value_card.dart';
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/value_card_container.dart';
 
-class OutdoorIndoorValuesWidget extends StatelessWidget {
+class OutdoorIndoorValuesWidget extends StatefulWidget {
   const new({super.key, required this.backing});
 
   final CurrentWeatherDashboardBacking backing;
+
+  @override
+  State<OutdoorIndoorValuesWidget> createState() => _OutdoorIndoorValuesWidgetState();
+}
+
+class _OutdoorIndoorValuesWidgetState extends State<OutdoorIndoorValuesWidget> {
+  var visibleTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         TabList(
-          index: backing.indoorOutdoorTabIndex.value,
+          index: visibleTabIndex,
           onChanged: (index) {
-            backing.indoorOutdoorTabIndex.value = index;
+            setState(() {
+              visibleTabIndex = index;
+            });
           },
           children: const [
             TabItem(child: Text('Outdoor')),
@@ -25,7 +34,7 @@ class OutdoorIndoorValuesWidget extends StatelessWidget {
         ),
         Gap(WnSpacings.l),
         IndexedStack(
-          index: backing.indoorOutdoorTabIndex.value,
+          index: visibleTabIndex,
           children: const [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

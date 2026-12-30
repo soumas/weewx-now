@@ -35,10 +35,11 @@ class _MainScreenViewState extends State<MainScreenView> {
       listenable: Listenable.merge([context.read<MainMenuBacking>().selectedKey, context.read<StationViewBacking>().currentStation]),
       builder: (context, child) {
         return WnScaffold(
-          contentPadding: WnPaddings.scaffoldContent.copyWith(bottom: 100),
           onRefresh: () => context.read<StationViewBacking>().reload(),
           onRefreshKey: context.read<StationViewBacking>().onRefreshKey,
+          scrollable: false,
           appBar: AppBar(
+            padding: WnPaddings.appbar,
             title: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
