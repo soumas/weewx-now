@@ -5,7 +5,6 @@ import 'package:weewx_now_app/src/features/station/ui/currentWeather/current_wea
 import 'package:weewx_now_app/src/features/station/ui/dashboard_title.dart';
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/current_conditions_card.dart';
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/outdoor_indoor_values_widget.dart';
-import 'package:weewx_now_app/src/features/station/ui/outdated_card.dart';
 import 'package:weewx_now_app/src/features/station/ui/currentWeather/widgets/webcam_card.dart';
 import 'package:weewx_now_app/src/features/station/ui/main_screen_content_wrapper.dart';
 import 'package:weewx_now_app/src/features/station/ui/station_view_backing.dart';
@@ -25,7 +24,7 @@ class CurrentWeatherDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               DashboardTitle(title: 'Current weather', recordDate: DateTime.now(), fetchDate: DateTime.now()),
-              OutdatedCard(),
+              //OutdatedCard(),
               ResponsiveColumnLayout(
                 children: [
                   CurrentConditionsCard(colorShades: Colors.blue),

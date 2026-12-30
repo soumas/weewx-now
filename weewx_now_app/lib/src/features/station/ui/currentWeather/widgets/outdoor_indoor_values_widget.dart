@@ -28,8 +28,8 @@ class _OutdoorIndoorValuesWidgetState extends State<OutdoorIndoorValuesWidget> {
             });
           },
           children: const [
-            TabItem(child: Text('Outdoor')),
-            TabItem(child: Text('Indoor')),
+            TabItem(child: Row(children: [Icon(LucideIcons.trees), Gap(WnSpacings.m), Text('Outdoor')])),
+            TabItem(child: Row(children: [Icon(LucideIcons.houseWifi), Gap(WnSpacings.m), Text('Indoor')])),
           ],
         ),
         Gap(WnSpacings.l),
